@@ -28,9 +28,13 @@ public class RaycastHandler : MonoBehaviour
             {
                 List<Cube> newCubes = _cubeSpawner.SpawnCubes(cube);
 
-                _exploder.BlowUp(cube.transform.position, newCubes);
+                _exploder.BlowUpFromList(cube.transform.position, newCubes);
             }
-
+            else
+            {
+                _exploder.BlowUpFromTargetCube(cube);
+            }
+            
             Destroy(cube.gameObject);
         }
     }
